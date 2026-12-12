@@ -215,7 +215,7 @@ function paymentsFeedback({ imported, duplicates, skipped }) {
 // --- Badge database -----------------------------------------------------------
 
 // Un errore momentaneo (cold start, riavvio, rete) non deve restare fisso sul badge: si ritenta
-// con attese crescenti, poi ogni 30 secondi finché /health non risponde.
+// con attese crescenti, poi ogni 30 secondi finché /api/status non risponde.
 const HEALTH_RETRY_MS = [1000, 2000, 4000, 8000, 16000, 30000];
 let healthTimer;
 
@@ -224,12 +224,12 @@ async function checkHealth(attempt = 0) {
   try {
     // AbortSignal.timeout manca nei browser meno recenti (es. Safari < 16): senza `?.` il
     // controllo fallirebbe sempre, anche con il server a posto.
-    const health = await api("/health", { cache: "no-store", signal: AbortSignal.timeout?.(10000) });
-    if (!health?.database) throw new Error("Risposta di /health non valida");
+    const health = await api("/api/status", { cache: "no-store", signal: AbortSignal.timeout?.(10000) });
+    if (!health?.database) throw new Error("Risposta di /api/status non valida");
     $("db-badge").textContent = `DB: ${health.database}`;
     $("db-badge").title = "";
   } catch (error) {
-    console.warn("Controllo /health fallito:", error);
+    console.warn("Controllo /api/status fallito:", error);
     $("db-badge").textContent = "DB: non raggiungibile";
     $("db-badge").title = String(error); // il motivo si legge passando il mouse sul badge
     const delay = HEALTH_RETRY_MS[Math.min(attempt, HEALTH_RETRY_MS.length - 1)];

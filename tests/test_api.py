@@ -51,6 +51,12 @@ def test_health(client):
     assert client.head("/health").status_code == 200
 
 
+def test_api_status(client):
+    response = client.get("/api/status")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", "database": "sqlite"}
+
+
 def test_index_and_static_files(client):
     response = client.get("/")
     assert response.status_code == 200

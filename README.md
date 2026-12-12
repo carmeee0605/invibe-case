@@ -46,7 +46,7 @@ L'interfaccia è su http://127.0.0.1:8000, Swagger su http://127.0.0.1:8000/docs
 - Riconoscimento del bonifico tramite IBAN virtuale (pratica) e causale (codice pratica, nome, cognome come parole intere), ignorando maiuscole e **accenti**.
 - **Imputazione a cascata** sulle rate aperte in ordine di scadenza; l'eccedenza resta visibile come credito non imputato.
 - Riepiloghi per pratica, partecipante e rata (`SALDATA`, `PARZIALE`, `DA PAGARE`) con il dettaglio dei movimenti.
-- API REST: `GET /health`, `GET /api/practices`, `GET /api/practices/{practice_id}`, `POST /api/practices/import`, `POST /api/payments/import`, `POST /api/demo/load-practice`, `POST /api/demo/load-payments`, `POST /api/demo/reset`.
+- API REST: `GET /health`, `GET /api/status`, `GET /api/practices`, `GET /api/practices/{practice_id}`, `POST /api/practices/import`, `POST /api/payments/import`, `POST /api/demo/load-practice`, `POST /api/demo/load-payments`, `POST /api/demo/reset`.
 
 ### Semplificazioni e limiti noti
 
