@@ -222,12 +222,16 @@ let healthTimer;
 async function checkHealth(attempt = 0) {
   clearTimeout(healthTimer);
   try {
-    const health = await api("/health", { cache: "no-store", signal: AbortSignal.timeout(10000) });
+    // AbortSignal.timeout manca nei browser meno recenti (es. Safari < 16): senza `?.` il
+    // controllo fallirebbe sempre, anche con il server a posto.
+    const health = await api("/health", { cache: "no-store", signal: AbortSignal.timeout?.(10000) });
     if (!health?.database) throw new Error("Risposta di /health non valida");
     $("db-badge").textContent = `DB: ${health.database}`;
+    $("db-badge").title = "";
   } catch (error) {
     console.warn("Controllo /health fallito:", error);
     $("db-badge").textContent = "DB: non raggiungibile";
+    $("db-badge").title = String(error); // il motivo si legge passando il mouse sul badge
     const delay = HEALTH_RETRY_MS[Math.min(attempt, HEALTH_RETRY_MS.length - 1)];
     clearTimeout(healthTimer);
     healthTimer = setTimeout(() => checkHealth(attempt + 1), delay);

@@ -48,6 +48,7 @@ def test_health(client):
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok", "database": "sqlite"}
+    assert client.head("/health").status_code == 200
 
 
 def test_index_and_static_files(client):
@@ -57,6 +58,16 @@ def test_index_and_static_files(client):
     assert "InVibe — Mini Gestionale Pratiche" in response.text
     assert client.get("/static/app.js").status_code == 200
     assert client.get("/static/styles.css").status_code == 200
+
+
+@pytest.mark.parametrize("url", ["/", "/static/app.js", "/static/styles.css"])
+def test_frontend_is_revalidated_after_a_deploy(client, url):
+    """Senza Cache-Control il browser può riusare una copia vecchia senza chiedere al server."""
+    response = client.get(url)
+    assert response.headers["cache-control"] == "no-cache"
+
+    cached = client.get(url, headers={"If-None-Match": response.headers["etag"]})
+    assert cached.headers["cache-control"] == "no-cache"
 
 
 def test_docs(client):

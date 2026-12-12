@@ -53,6 +53,7 @@ def _import_payments(session: Session, content: bytes) -> dict:
         raise HTTPException(409, "Conflitto con un import in corso: riprova") from None
 
 
+@router.head("/health", include_in_schema=False)  # a parte: insieme duplica l'operationId
 @router.get("/health")
 def health(session: Session = Depends(get_session)):
     session.execute(text("SELECT 1"))
