@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InVibe — Mini Gestionale Pratiche</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>InVibe — Mini Gestionale Pratiche</h1>
+    <div class="header-right">
+      <span id="db-badge" class="badge">DB: …</span>
+      <a href="/docs" target="_blank" rel="noopener">API docs (Swagger)</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <section class="box">
+        <h2>Azioni Rapide Demo</h2>
+        <div class="row">
+          <button type="button" id="btn-demo-practice">1. Carica Pratica Demo</button>
+          <button type="button" id="btn-demo-payments">2. Importa Bonifici Demo</button>
+          <button type="button" id="btn-reset" class="danger">Reset DB</button>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>Import File Personalizzati</h2>
+        <form id="form-practice" class="row">
+          <label for="file-practice">Pratica (.json)</label>
+          <input type="file" id="file-practice" accept=".json,application/json" required>
+          <button type="submit">Importa pratica</button>
+        </form>
+        <form id="form-payments" class="row">
+          <label for="file-payments">Bonifici (.csv)</label>
+          <input type="file" id="file-payments" accept=".csv,text/csv" required>
+          <button type="submit">Importa bonifici</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="banner" class="banner" role="status" aria-live="polite" hidden></div>
+
+    <div id="selector" class="box row" hidden>
+      <label for="practice-select">Pratica</label>
+      <select id="practice-select"></select>
+    </div>
+
+    <div id="practice"></div>
+  </main>
+</body>
+</html>
