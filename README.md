@@ -4,8 +4,8 @@
 
 Mini gestionale per pratiche di viaggio di gruppo: importa la pratica (JSON), genera il piano rate di ogni partecipante, importa i bonifici ricevuti (CSV) e mostra quanto è stato incassato e quanto manca. Backend FastAPI, frontend statico, database SQLite in locale o PostgreSQL.
 
-- **Demo live:** [INSERIRE_URL_DEMO_LIVE]
-- **Swagger / API:** [INSERIRE_URL_DEMO_LIVE]/docs
+- **Demo live:** https://invibe-case.onrender.com
+- **Swagger / API:** https://invibe-case.onrender.com/docs
 
 ## Avvio rapido in locale e test
 
@@ -109,4 +109,4 @@ Semplificazioni della demo: la tabella `users` esiste ma non c'è autenticazione
 - Ho rivisto il codice ed eseguito 64 test pytest sui dati demo e sui casi limite (arrotondamenti dispari, cascata multi-rata, duplicati, causali ambigue).
 - Ho verificato l'app su PostgreSQL 17 e provato l'interfaccia a mano; dai test è emersa la normalizzazione degli accenti, che ho aggiunto.
 - Limiti residui: quelli elencati sopra, in particolare assenza di autenticazione e di una coda di riconciliazione.
-- Tempo impiegato: [INSERIRE_TEMPO_IMPIEGATO].
+- Tempo impiegato: 2 ore.
