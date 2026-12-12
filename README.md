@@ -28,7 +28,7 @@ $env:DATABASE_URL = "postgresql://utente:password@localhost:5432/invibe"
 
 L'interfaccia è su http://127.0.0.1:8000, Swagger su http://127.0.0.1:8000/docs. Per provarla: caricare la pratica demo, poi i bonifici demo (file in `sample_data/`).
 
-**Test (64 test, sempre su SQLite temporaneo, mai su `DATABASE_URL`):**
+**Test (68 test, sempre su SQLite temporaneo, mai su `DATABASE_URL`):**
 
 ```powershell
 .\.venv\Scripts\python -m pytest -v
@@ -106,7 +106,7 @@ Semplificazioni della demo: la tabella `users` esiste ma non c'è autenticazione
 - Mi sono confrontato con l'AI in fase di definizione del modello dati e dei rischi.
 - Ho deciso io l'architettura: monolite FastAPI con supporto SQLite e PostgreSQL e tabelle ponte `participant_services` e `payment_allocations`.
 - Ho guidato le regole contabili: aritmetica rigorosa in `Decimal`, idempotenza e gestione dei casi limite.
-- Ho rivisto il codice ed eseguito 64 test pytest sui dati demo e sui casi limite (arrotondamenti dispari, cascata multi-rata, duplicati, causali ambigue).
+- Ho rivisto il codice ed eseguito 68 test pytest sui dati demo e sui casi limite (arrotondamenti dispari, cascata multi-rata, duplicati, causali ambigue).
 - Ho verificato l'app su PostgreSQL 17 e provato l'interfaccia a mano; dai test è emersa la normalizzazione degli accenti, che ho aggiunto.
 - Limiti residui: quelli elencati sopra, in particolare assenza di autenticazione e di una coda di riconciliazione.
 - Tempo impiegato: 2 ore.
